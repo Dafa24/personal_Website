@@ -1,0 +1,67 @@
+ALBIYANA AKBAR DAFA PRADIPA
+Software Engineer & UI/UX Enthusiast | Undergraduate – Telkom University
+akbarpradipa@gmail.com | 081548045546 | github.com/Dafa24 | linkedin.com/in/dafapradipa
+
+PROFESSIONAL SUMMARY
+Software Engineering student with hands-on experience in backend and frontend development, REST API integration, database
+design, and UI/UX design. Proven ability to collaborate in team environments using Git workflows and deliver functional
+digital products. Adaptable to new technologies with a focus on clean code and user-centered design.
+
+EXPERIENCE
+Software Developer Intern
+
+Jun 2025 – Jul 2025
+
+CAATIS – Telkom University
+
+– Developed multiple frontend modules using Flutter and integrated them with REST API endpoints
+– Collaborated using Git branching workflow, managing feature branches and pull requests
+– Connected frontend UI components with backend services to ensure seamless data flow
+Frontend Developer & Project Manager Intern
+
+Aug 2025 – Sep 2025
+
+Internal Lecture Research – Telkom University
+
+– Built and maintained frontend features using Laravel with REST API integration
+– Led project coordination as Project Manager, ensuring timely delivery of milestones
+– Managed codebase via Git, reviewing team contributions and resolving merge conflicts
+
+PROJECTS
+Fraud Detection System with User-Centric XAI | Python, LightGBM, SHAP, Flask
+– End-to-end fraud detection on 100K-transaction imbalanced dataset (1:99), achieving 88% Recall and 0.96 AUC-ROC
+using LightGBM with SMOTE and feature engineering
+– Designed SHAP Transformation Layer converting mathematical outputs into plain-language risk narratives and bar charts
+for auditors; validated via A/B testing and NASA-TLX questionnaire
+AI-Integrated Learning Management System (LMS) | Laravel, OpenAI API, REST API
+– Developed a web-based LMS prototype with an AI chatbot (OpenAI API) to support campus teaching-learning activities
+through interactive Q&A and study guidance
+– Built on Laravel with full REST API integration and collaborative Git workflow
+E-Laman Hati App and Website | Laravel,Flutter, REST API
+– Developed a Website and Mobile app for DKPP Kab. Bandung to Track their pet.
+– Built on Laravel and Flutter with full REST API integration and collaborative Git workflow
+
+EDUCATION
+S1 Rekayasa Perangkat Lunak (Software Engineering)
+
+2022 – 2026
+
+Telkom University, Bandung | Focus: Software Engineering, Frontend & Backend Development, UI/UX Design
+
+TECHNICAL SKILLS
+Languages: Python, Java, PHP, JavaScript | Frameworks: Laravel, React, Flutter | Database: MySQL, PostgreSQL
+Tools: Git, GitHub, Google Colab | Concepts: OOP, REST API, Machine Learning, Data Preprocessing
+
+ORGANIZATION
+Chairman – HMRPL (Himpunan Mahasiswa S1 Rekayasa Perangkat Lunak)
+Telkom University
+
+– Led new student orientation activities and coordinated with department leaders and external parties
+– Collaborated with vice chairperson to align departmental programs with organizational goals
+
+CERTIFICATIONS
+Dicoding Junior Website Developer Certification
+
+2025
+
+
