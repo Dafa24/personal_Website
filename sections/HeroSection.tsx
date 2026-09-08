@@ -2,251 +2,104 @@
 
 import { motion } from "framer-motion";
 import { Typewriter } from "react-simple-typewriter";
-import { ArrowDown, Sparkles } from "lucide-react";
-import { useEffect, useState } from "react";
+import { ArrowUpRight } from "lucide-react";
+import InteractiveAvatar from "@/components/InteractiveAvatar";
 
-const HeroSection = () => {
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
-  const [particles, setParticles] = useState<Array<{ x: number; y: number; size: number; speed: number }>>([]);
-
-  // Initialize particles for background
-  useEffect(() => {
-    const newParticles = Array.from({ length: 50 }, () => ({
-      x: Math.random() * 100,
-      y: Math.random() * 100,
-      size: Math.random() * 3 + 1,
-      speed: Math.random() * 0.5 + 0.2,
-    }));
-    setParticles(newParticles);
-  }, []);
-
-  // Mouse move effect
-  useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      const x = (e.clientX / window.innerWidth) * 100;
-      const y = (e.clientY / window.innerHeight) * 100;
-      setMousePosition({ x, y });
-    };
-
-    window.addEventListener("mousemove", handleMouseMove);
-    return () => window.removeEventListener("mousemove", handleMouseMove);
-  }, []);
-
-  const scrollToAbout = () => {
-    const aboutSection = document.getElementById("about");
-    if (aboutSection) {
-      aboutSection.scrollIntoView({ behavior: "smooth" });
-    }
-  };
-
+export default function HeroSection() {
   return (
-    <div className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Animated background particles */}
-      <div className="absolute inset-0 z-0">
-        {particles.map((particle, index) => (
-          <motion.div
-            key={index}
-            className="absolute rounded-full bg-gradient-to-r from-blue-400/20 to-purple-400/20"
-            style={{
-              left: `${particle.x}%`,
-              top: `${particle.y}%`,
-              width: particle.size,
-              height: particle.size,
-            }}
-            animate={{
-              y: [0, -20, 0],
-              opacity: [0.3, 0.8, 0.3],
-            }}
-            transition={{
-              duration: 2 + particle.speed,
-              repeat: Infinity,
-              delay: index * 0.1,
-            }}
-          />
-        ))}
-      </div>
+    <div className="relative min-h-[85vh] flex flex-col items-center justify-center text-center px-4 pt-24 pb-16">
+      <div className="max-w-3xl mx-auto flex flex-col items-center">
+        {/* Interactive Profile Avatar */}
+        <InteractiveAvatar size={140} />
 
-      {/* Gradient orbs that follow mouse */}
-      <motion.div
-        className="absolute w-[500px] h-[500px] rounded-full bg-gradient-to-r from-blue-500/10 to-purple-500/10 blur-3xl"
-        animate={{
-          x: mousePosition.x * 3 - 150,
-          y: mousePosition.y * 2 - 100,
-        }}
-        transition={{ type: "spring", stiffness: 50, damping: 20 }}
-      />
-
-      <div className="container relative z-10 mx-auto px-4 py-20 text-center">
-        {/* Animated sparkles */}
+        {/* Status Badge */}
         <motion.div
-          initial={{ scale: 0, rotate: 0 }}
-          animate={{ scale: 1, rotate: 360 }}
-          transition={{ duration: 0.8, type: "spring" }}
-          className="inline-block mb-6"
-        >
-          <div className="p-3 rounded-2xl bg-gradient-to-r from-blue-500 to-purple-500 shadow-lg">
-            <Sparkles className="w-8 h-8 text-white" />
-          </div>
-        </motion.div>
-
-        {/* Greeting */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="mb-4"
+          transition={{ type: "spring", bounce: 0, duration: 0.4 }}
+          className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full glass-pill mb-4"
         >
-          <span className="text-lg md:text-xl text-blue-600 dark:text-blue-400 font-semibold">
-            👋 Hello, I&apos;m
+          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+          <span className="text-xs font-medium text-neutral-600 dark:text-neutral-400">
+            Open for opportunities & collaborations
           </span>
         </motion.div>
 
-        {/* Name with gradient animation */}
+        {/* Primary Name Display */}
         <motion.h1
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="text-5xl md:text-7xl lg:text-8xl font-bold mb-6"
+          initial={{ opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ type: "spring", bounce: 0, duration: 0.5, delay: 0.1 }}
+          className="text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-neutral-900 dark:text-neutral-50 mb-4"
         >
-          <span className="bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent animate-gradient">
-            ALBIYANA
-          </span>
-          <br />
-          <span className="bg-gradient-to-r from-purple-600 via-pink-600 to-blue-600 bg-clip-text text-transparent animate-gradient">
-            AKBAR DAFA PRADIPA
-          </span>
+          Albiyana Akbar Dafa Pradipa
         </motion.h1>
 
-        {/* Typewriter effect for title */}
+        {/* Dynamic Role Typewriter */}
         <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          className="mb-8"
+          initial={{ opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ type: "spring", bounce: 0, duration: 0.5, delay: 0.2 }}
+          className="text-xl sm:text-2xl md:text-3xl font-medium text-neutral-500 dark:text-neutral-400 mb-6 h-10"
         >
-          <h2 className="text-2xl md:text-3xl text-gray-700 dark:text-gray-300 font-medium">
+          <span>I build </span>
+          <span className="text-blue-600 dark:text-blue-400 font-semibold">
             <Typewriter
               words={[
-                "Software Engineer",
-                "UI/UX Enthusiast",
-                "Full Stack Developer",
-                "Problem Solver",
-                "Continuous Learner",
+                "software systems",
+                "interactive web experiences",
+                "explainable AI models",
+                "scalable REST APIs",
+                "desktop applications",
+                "everything in between",
+                "great ecosystems"
               ]}
               loop={true}
               cursor
-              cursorStyle="|"
-              typeSpeed={70}
-              deleteSpeed={50}
-              delaySpeed={1500}
+              cursorStyle="_"
+              typeSpeed={60}
+              deleteSpeed={40}
+              delaySpeed={1800}
             />
-          </h2>
+          </span>
         </motion.div>
 
-        {/* Design Thinking Process Visualization */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.6 }}
-          className="mb-8"
-        >
-          <div className="flex flex-wrap justify-center gap-4 mb-6">
-            {[
-              { step: "1", title: "Understand", desc: "User & Problem" },
-              { step: "2", title: "Research", desc: "Data & Context" },
-              { step: "3", title: "Ideate", desc: "Solutions & Concepts" },
-              { step: "4", title: "Prototype", desc: "Build & Test" },
-              { step: "5", title: "Implement", desc: "Code & Deploy" },
-            ].map((item, index) => (
-              <motion.div
-                key={item.step}
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.4, delay: 0.6 + index * 0.1 }}
-                whileHover={{ y: -5, scale: 1.05 }}
-                className="flex flex-col items-center p-3"
-              >
-                <div className="w-10 h-10 rounded-full bg-gradient-to-r from-blue-500 to-purple-500 flex items-center justify-center mb-2">
-                  <span className="text-white font-bold">{item.step}</span>
-                </div>
-                <span className="text-sm font-medium text-gray-700 dark:text-gray-300">{item.title}</span>
-                <span className="text-xs text-gray-500 dark:text-gray-400">{item.desc}</span>
-              </motion.div>
-            ))}
-          </div>
-        </motion.div>
-
-        {/* Professional summary */}
+        {/* Concise Statement */}
         <motion.p
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 1.1 }}
-          className="text-lg md:text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto mb-12 leading-relaxed"
+          transition={{ type: "spring", bounce: 0, duration: 0.5, delay: 0.3 }}
+          className="text-base sm:text-lg text-neutral-600 dark:text-neutral-400 max-w-xl mx-auto leading-relaxed mb-10"
         >
-          Software Engineering student with hands-on experience in backend and frontend development,
-          REST API integration, database design, and UI/UX design. Applying design thinking principles
-          to create user-centered digital solutions.
+          Software engineering student at Telkom University. Focused on frontend architectures, backend APIs, and human-centered machine learning interfaces.
         </motion.p>
 
-        {/* CTA Buttons */}
+        {/* Restrained CTAs */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.8 }}
-          className="flex flex-col sm:flex-row gap-4 justify-center mb-16"
+          transition={{ type: "spring", bounce: 0, duration: 0.5, delay: 0.4 }}
+          className="flex flex-wrap items-center justify-center gap-3.5"
         >
           <motion.a
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.97, transition: { duration: 0.1 } }}
             href="#projects"
-            className="px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold rounded-xl shadow-lg hover:shadow-xl transition-all duration-300"
+            className="inline-flex items-center px-6 py-3 rounded-full bg-neutral-900 dark:bg-neutral-100 text-white dark:text-neutral-900 text-sm font-medium hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-colors"
           >
-            View My Work
+            Explore Projects
+            <ArrowUpRight className="ml-1.5 w-4 h-4" />
           </motion.a>
           <motion.a
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.97, transition: { duration: 0.1 } }}
             href="#contact"
-            className="px-8 py-4 bg-white dark:bg-gray-800 text-gray-800 dark:text-white font-semibold rounded-xl border-2 border-blue-600 dark:border-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-all duration-300"
+            className="inline-flex items-center px-6 py-3 rounded-full glass-panel text-neutral-900 dark:text-neutral-100 text-sm font-medium hover:bg-neutral-500/10 transition-colors"
           >
-            Get In Touch
+            Contact Me
           </motion.a>
-        </motion.div>
-
-        {/* Scroll indicator */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 1 }}
-          className="absolute bottom-8 left-1/2 transform -translate-x-1/2"
-        >
-          <motion.button
-            onClick={scrollToAbout}
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.9 }}
-            animate={{ y: [0, 10, 0] }}
-            transition={{ duration: 2, repeat: Infinity }}
-            className="p-3 rounded-full bg-white/10 dark:bg-gray-800/30 backdrop-blur-sm border border-white/20 dark:border-gray-700/50"
-            aria-label="Scroll down"
-          >
-            <ArrowDown className="w-6 h-6 text-blue-600 dark:text-blue-400" />
-          </motion.button>
         </motion.div>
       </div>
-
-      {/* Custom styles for gradient animation */}
-      <style jsx>{`
-        @keyframes gradient {
-          0%, 100% { background-position: 0% 50%; }
-          50% { background-position: 100% 50%; }
-        }
-        .animate-gradient {
-          background-size: 200% 200%;
-          animation: gradient 3s ease infinite;
-        }
-      `}</style>
     </div>
   );
-};
-
-export default HeroSection;
+}
